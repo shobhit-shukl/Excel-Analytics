@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Excel Analytics Dashboard — upload spreadsheets, explore data, generate insights" />
+    <title>Excel Analytics Dashboard</title>
+    <script>
+      // Apply saved theme before first paint to avoid a flash
+      if (localStorage.getItem('ead-theme') === 'dark' ||
+          (!localStorage.getItem('ead-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

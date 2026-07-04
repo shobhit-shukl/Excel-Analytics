@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (shadcn-style HSL variables).
+   Chart series colors come from the validated dataviz reference palette. */
+@layer base {
+  :root {
+    --background: 60 8% 98%;
+    --foreground: 0 0% 4%;
+    --card: 60 14% 99%;
+    --card-foreground: 0 0% 4%;
+    --primary: 213 67% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 60 5% 93%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 60 5% 94%;
+    --muted-foreground: 40 2% 42%;
+    --accent: 213 67% 95%;
+    --accent-foreground: 213 67% 30%;
+    --destructive: 0 74% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 53 12% 86%;
+    --input: 53 12% 82%;
+    --ring: 213 67% 50%;
+    --radius: 0.625rem;
+
+    /* Chart chrome */
+    --chart-grid: #e1e0d9;
+    --chart-axis: #898781;
+
+    /* Categorical series (light) — validated order, never cycled */
+    --series-1: #2a78d6;
+    --series-2: #1baf7a;
+    --series-3: #eda100;
+    --series-4: #008300;
+    --series-5: #4a3aa7;
+    --series-6: #e34948;
+    --series-7: #e87ba4;
+    --series-8: #eb6834;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 100%;
+    --card: 60 2% 10%;
+    --card-foreground: 0 0% 100%;
+    --primary: 213 75% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 60 2% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 60 2% 15%;
+    --muted-foreground: 55 8% 74%;
+    --accent: 213 40% 18%;
+    --accent-foreground: 213 70% 80%;
+    --destructive: 0 66% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 2% 17%;
+    --input: 60 2% 22%;
+    --ring: 213 75% 56%;
+
+    --chart-grid: #2c2c2a;
+    --chart-axis: #898781;
+
+    /* Categorical series (dark) — same hues stepped for the dark surface */
+    --series-1: #3987e5;
+    --series-2: #199e70;
+    --series-3: #c98500;
+    --series-4: #008300;
+    --series-5: #9085e9;
+    --series-6: #e66767;
+    --series-7: #d55181;
+    --series-8: #d95926;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Recharts text should wear ink tokens, not series colors */
+.recharts-cartesian-axis-tick-value,
+.recharts-polar-angle-axis-tick-value,
+.recharts-pie-label-text {
+  fill: var(--chart-axis);
+  font-size: 12px;
+}

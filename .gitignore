@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+uploads/*
+!uploads/.gitkeep
+*.log
+.DS_Store
+coverage/
+.vscode/
+.idea/
+.claude/settings.local.json
