@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "dotenv-cli@11.0.0",
+        "-e",
+        "backend/.env",
+        "--",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-github@2025.4.8"
+      ]
+    }
+  }
+}
